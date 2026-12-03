@@ -1,0 +1,23 @@
+# Build definition for Jenkins pr-check / `cws build run <step>` (headless Linux, arm64 and amd64).
+stack: maven
+
+# Java 21 + Maven multi-module (library, server) plus npm projects in ui/ and mcp/.
+setup:
+  - java -version
+  - mvn -B -version
+  - npm ci --prefix ui
+  - npm ci --prefix mcp
+
+build:
+  - mvn -B -DskipTests package
+  - npm run build --prefix ui
+  - npm run build --prefix mcp
+
+test:
+  - mvn -B test
+
+verify:
+  - mvn -B verify
+
+# Nothing is excluded: all modules build headless on Linux. Tests that need
+# devices or network services are not used; unit tests run without them.
