@@ -1,0 +1,37 @@
+# Build definition for Jenkins pr-check / `cws build run <step>` (headless Linux, arm64 and amd64).
+#
+# NOTE on the stack name: docs/SDLC_WORKFLOWS.md (cloud-stack) was not available when this was
+# written, so the identifier below is the stack profile the platform assigned to this repository
+# ("Spring Boot service backed by PostgreSQL"), not one checked against the schema. If pr-check
+# still reports "No stack recognised", correct the value on the `stack:` line.
+# Caveat: the server actually runs on embedded H2 (no PostgreSQL is needed to build or test).
+stack: spring-boot-postgres
+
+# Java 21 + Maven multi-module (library, server) plus npm projects in ui/ and mcp/.
+# Each step is written to run on its own, so none relies on an earlier step having run.
+setup:
+  - npm ci --prefix ui
+  - npm ci --prefix mcp
+
+build:
+  - mvn -B -DskipTests package
+  - npm ci --prefix ui
+  - npm run build --prefix ui
+  - npm ci --prefix mcp
+  - npm run build --prefix mcp
+
+test:
+  - mvn -B test
+
+# verify = everything Jenkins checks: Maven compile + all JUnit tests (library, server) and the
+# type-check/bundle build of ui/ and mcp/. ui/ and mcp/ have no test scripts, so they get a
+# build check only.
+verify:
+  - mvn -B verify
+  - npm ci --prefix ui
+  - npm run build --prefix ui
+  - npm ci --prefix mcp
+  - npm run build --prefix mcp
+
+# Nothing is excluded: all modules build headless on Linux. Requires JDK 21, Maven and Node/npm on
+# the agent. Unit tests use no devices or network services (the server test uses in-memory H2).
