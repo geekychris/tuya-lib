@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  // esbuild 0.28 (security override) cannot down-level destructuring to Vite's default legacy browser targets.
+  build: { target: 'es2022' },
   server: {
     port: 5174,
     strictPort: true,
