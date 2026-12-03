@@ -1,0 +1,3 @@
+com/hitorro/tuya/client/TuyaDiscoveryTest.class
+com/hitorro/tuya/security/VulnerableDependencyVersionTest.class
+com/hitorro/tuya/protocol/FrameCodecTest.class

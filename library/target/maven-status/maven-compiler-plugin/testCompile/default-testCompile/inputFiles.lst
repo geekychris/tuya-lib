@@ -1,0 +1,3 @@
+/workspace/tuya-lib/library/src/test/java/com/hitorro/tuya/security/VulnerableDependencyVersionTest.java
+/workspace/tuya-lib/library/src/test/java/com/hitorro/tuya/client/TuyaDiscoveryTest.java
+/workspace/tuya-lib/library/src/test/java/com/hitorro/tuya/protocol/FrameCodecTest.java
