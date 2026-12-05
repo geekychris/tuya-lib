@@ -116,4 +116,8 @@ Override the server URL via `TUYA_SERVER_URL` env var if it isn't on `localhost:
 - v3.1, v3.4, v3.5 protocols (the codec is structured to add them; only v3.3 is wired up)
 - Auto-discovery → click-to-register from the UI (the library finds devices, but the UI doesn't surface them yet)
 - Device-online polling / reconnect backoff loop (single connect on startup; reconnect happens on the next request)
-- Auth on the server REST API (intended for trusted LAN only)
+- Per-user auth on the server REST API (a single optional shared token exists, see Server security)
+
+## Server security
+
+By default the server binds to `127.0.0.1` only (`SERVER_ADDRESS`, default `127.0.0.1`). To expose it on the LAN set `SERVER_ADDRESS=0.0.0.0` — and set `TUYA_SERVER_TOKEN` too. When `TUYA_SERVER_TOKEN` (`tuya.server.token`) is non-empty, every `/api/**` and `/ws/**` request must carry it as `Authorization: Bearer <token>`, `X-Tuya-Token: <token>`, or `?token=<token>` (for browser WebSockets); otherwise the server answers 401. Unset (default) means no token check.
