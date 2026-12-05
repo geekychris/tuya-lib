@@ -1,4 +1,6 @@
 server:
+  # Loopback by default; set SERVER_ADDRESS=0.0.0.0 to expose on the LAN (then set TUYA_SERVER_TOKEN too).
+  address: ${SERVER_ADDRESS:127.0.0.1}
   port: 8082
 
 spring:
@@ -22,6 +24,9 @@ spring:
     baseline-on-migrate: true
 
 tuya:
+  server:
+    # When non-empty, REST (/api/**) and WebSocket (/ws/**) require this token.
+    token: ${TUYA_SERVER_TOKEN:}
   cloud:
     access-id: ${TUYA_CLOUD_ACCESS_ID:}
     access-secret: ${TUYA_CLOUD_ACCESS_SECRET:}
